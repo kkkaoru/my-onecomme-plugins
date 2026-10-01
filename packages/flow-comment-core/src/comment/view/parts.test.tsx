@@ -24,6 +24,23 @@ test('writes a badge with and without an image', () => {
   expect(container.querySelector('.fc-badge')?.getAttribute('title')).toBe('ギフト')
 })
 
+test('renders the OneComme moderator wrench as text without an empty image', () => {
+  expect.hasAssertions()
+  const container = mount(<Badge badge={{ label: '🔧', url: '' }} />)
+  expect(container.querySelector('.fc-badge')?.textContent).toBe('🔧')
+  expect(container.querySelector('img')).toBeNull()
+})
+
+test('renders empty and whitespace badge URLs as text', () => {
+  expect.hasAssertions()
+  const { container, update } = mountWithUpdate(<Badge badge={{ label: 'メンバー', url: '' }} />)
+  expect(container.querySelector('.fc-badge')?.textContent).toBe('メンバー')
+  expect(container.querySelector('img')).toBeNull()
+  update(<Badge badge={{ label: 'ギフト', url: '  ' }} />)
+  expect(container.querySelector('.fc-badge')?.textContent).toBe('ギフト')
+  expect(container.querySelector('img')).toBeNull()
+})
+
 test('drops the amount label when the service sent none', () => {
   expect.hasAssertions()
   const { container, update } = mountWithUpdate(<PaidLabel colors={undefined} label={undefined} />)

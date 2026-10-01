@@ -17,7 +17,7 @@ export const Avatar = ({ alt, url, visible }: AvatarProps): ReactElement | null 
 
 export const Badge = ({ badge }: { readonly badge: FlowBadge }): ReactElement => (
   <span className="fc-badge" title={badge.label}>
-    {badge.url === undefined ? badge.label : <img alt={badge.label} src={badge.url} />}
+    {badge.url?.trim() ? <img alt={badge.label} src={badge.url} /> : badge.label}
   </span>
 )
 
