@@ -2,6 +2,7 @@
 // 見本ボタンの文言は辞書が持つ。ここはキーだけを持つ。
 export const SAMPLE_LABEL_KEYS = [
   'samplePlain',
+  'sampleModerator',
   'sampleSuperChatBlue',
   'sampleSuperChatCyan',
   'sampleSuperChatGreen',

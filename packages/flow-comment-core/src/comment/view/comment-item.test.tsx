@@ -1,4 +1,4 @@
-import { exercise } from '@testing/react'
+import { exercise, mountWithUpdate } from '@testing/react'
 // @vitest-environment happy-dom
 // Runs with bun.
 import { act } from 'react'
@@ -105,6 +105,59 @@ test('renders an image badge with a url', () => {
       .querySelector('.fc-badge img')
       ?.getAttribute('src'),
   ).toStrictEqual('https://x.test/b.png')
+})
+
+test('hides only the moderator wrench and preserves the membership badge', () => {
+  expect.hasAssertions()
+  const item = elementFor(
+    comment({
+      badges: [
+        { label: '🔧', url: '' },
+        { label: 'メンバー', url: 'https://x.test/member.png' },
+      ],
+      isMember: true,
+    }),
+  )
+  expect(item.querySelectorAll('.fc-badge').length).toBe(1)
+  expect(item.querySelector('.fc-badge')?.getAttribute('title')).toBe('メンバー')
+  expect(item.querySelector('.fc-badge img')?.getAttribute('src')).toBe('https://x.test/member.png')
+  expect(item.querySelector('.fc-text')?.textContent).toBe('a')
+})
+
+test('shows the moderator wrench independently of membership badges', () => {
+  expect.hasAssertions()
+  const item = elementFor(
+    comment({
+      badges: [{ label: '🔧', url: '' }, { label: 'メンバー' }],
+    }),
+    { showBadges: false, showModeratorBadge: true },
+  )
+  expect(item.querySelectorAll('.fc-badge').length).toBe(1)
+  expect(item.querySelector('.fc-badge')?.textContent).toBe('🔧')
+  expect(item.querySelector('.fc-badge img')).toBeNull()
+})
+
+test('turns the moderator wrench back off', () => {
+  expect.hasAssertions()
+  const moderator = comment({ badges: [{ label: '🔧', url: '' }] })
+  const { container, update } = mountWithUpdate(
+    <CommentItem
+      comment={moderator}
+      config={sanitizeConfig({ showModeratorBadge: true })}
+      formatLabel={formatLabel}
+      lane={0}
+    />,
+  )
+  expect(container.querySelector('.fc-badge')?.textContent).toBe('🔧')
+  update(
+    <CommentItem
+      comment={moderator}
+      config={sanitizeConfig({ showModeratorBadge: false })}
+      formatLabel={formatLabel}
+      lane={0}
+    />,
+  )
+  expect(container.querySelector('.fc-badge')).toBeNull()
 })
 
 test('hides badges when they are disabled', () => {

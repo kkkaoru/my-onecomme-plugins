@@ -57,7 +57,7 @@ http://localhost:11180/plugins/com.example.my-onecomme-plugins.flow-comment/
 
 `bun run build` / `bun run dev` は `~/Library/Application Support/OneComme/` へコピーする。設定タブは再読込で新しい `script.js` を取る（クエリ付き URL は 11180 が 404 を返す）。`plugin.js` はわんコメがメモリに保持するため、本体の変更は無効→有効まで効かない。
 
-## 設定（全28項目）
+## 設定（全29項目）
 
 | 項目                            | CSS 変数                                      |
 | ------------------------------- | --------------------------------------------- |
@@ -83,9 +83,13 @@ http://localhost:11180/plugins/com.example.my-onecomme-plugins.flow-comment/
 | 投稿者名を表示                  | `--fc-show-name`                              |
 | スパチャ/ギフトで名前を表示     | `--fc-show-paid-name`                         |
 | バッジを表示（メンバー等）      | `--fc-show-badges`                            |
+| モデレーターのスパナを表示      | `--fc-show-moderator-badge`                   |
 | 投稿者名の色                    | `--fc-name-color`                             |
 
 保存すると プラグインの `store`（ElectronStore）に JSON として永続化される。
+
+「モデレーターのスパナを表示」は既定でオフ。メンバー等のバッジとは独立して切り替えられる。
+プレビューの「モデレーター」で、スパナ表示のオン・オフを確認できる。
 
 ### CSS 変数による上書き
 

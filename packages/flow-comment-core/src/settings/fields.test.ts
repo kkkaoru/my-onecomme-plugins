@@ -32,6 +32,7 @@ test('lists fields in the order the settings screen shows them', () => {
     'showName',
     'nameColor',
     'showBadges',
+    'showModeratorBadge',
     'showPaidAvatar',
     'showPaidName',
   ])

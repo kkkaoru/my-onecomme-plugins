@@ -94,7 +94,7 @@ test('builds the whole screen from the React tree', () => {
   expect.hasAssertions()
   const container = screen({ lanes: 3 })
   expect(container.querySelector('a[href="./help.html"]')?.textContent).toBe('linkHelp')
-  expect(container.querySelectorAll('.field').length).toBe(28)
+  expect(container.querySelectorAll('.field').length).toBe(29)
   expect(container.querySelector('.preview')).not.toBeNull()
   expect(container.querySelector('#io-json')).not.toBeNull()
 })
@@ -144,6 +144,40 @@ test('saves by itself once the editing stops', () => {
   click(box)
   advance(600)
   expect(writes()[0]?.init?.method).toBe('PUT')
+})
+
+test('toggles, previews and saves the moderator wrench with an off default', () => {
+  expect.hasAssertions()
+  stubApi({ settings: {} })
+  const container = screen({})
+  const field = [...container.querySelectorAll('.field')].find(
+    (element) => element.textContent === 'fieldShowModeratorBadge',
+  )
+  const box = required(field?.querySelector('.fc-checkbox'), 'moderator setting')
+  const sample = [...container.querySelectorAll('.preview-sample')].find(
+    (element) => element.textContent === 'sampleModerator',
+  )
+  const sampleBox = required(sample?.querySelector('.fc-sample'), 'moderator sample')
+  expect(box.getAttribute('aria-checked')).toBe('false')
+  click(required(field, 'moderator label'))
+  click(sampleBox)
+  click(sampleBox)
+  expect([
+    box.getAttribute('aria-checked'),
+    container.querySelector('.preview .fc-badge')?.textContent,
+    container.querySelector('.preview img[src=""]'),
+  ]).toStrictEqual(['true', '🔧', null])
+  advance(600)
+  expect(writes().at(-1)?.init?.body).toMatch(/"showModeratorBadge":true/u)
+  click(required(field, 'moderator label'))
+  click(sampleBox)
+  click(sampleBox)
+  expect([
+    box.getAttribute('aria-checked'),
+    container.querySelector('.preview .fc-badge'),
+  ]).toStrictEqual(['false', null])
+  advance(600)
+  expect(writes().at(-1)?.init?.body).toMatch(/"showModeratorBadge":false/u)
 })
 
 test('does not save when nothing was edited', () => {

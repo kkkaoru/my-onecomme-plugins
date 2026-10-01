@@ -64,6 +64,14 @@ test('puts a gift image in gift samples', () => {
   expect(gift?.comment.html.slice(0, 4)).toBe('<img')
 })
 
+test('reproduces the OneComme moderator badge in the preview', () => {
+  expect.hasAssertions()
+  const moderator = PREVIEW_SAMPLES.find((sample) => sample.labelKey === 'sampleModerator')
+  expect(moderator?.comment.badges).toStrictEqual([{ label: '🔧', url: '' }])
+  expect(moderator?.comment.html).toBe('モデレータのコメントです')
+  expect(moderator?.comment.avatarUrl?.startsWith('data:image/svg+xml')).toBe(true)
+})
+
 test('gives membership samples a badge image', () => {
   expect.hasAssertions()
   const member = PREVIEW_SAMPLES.find((sample) => sample.labelKey === 'sampleMember')

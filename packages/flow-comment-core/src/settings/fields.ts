@@ -135,6 +135,7 @@ export const FIELD_SPECS: readonly FieldSpec[] = [
   { key: 'showName', labelKey: 'fieldShowName', type: 'checkbox' },
   { key: 'nameColor', labelKey: 'fieldNameColor', type: 'color' },
   { key: 'showBadges', labelKey: 'fieldShowBadges', type: 'checkbox' },
+  { key: 'showModeratorBadge', labelKey: 'fieldShowModeratorBadge', type: 'checkbox' },
   { key: 'showPaidAvatar', labelKey: 'fieldShowPaidAvatar', type: 'checkbox' },
   { key: 'showPaidName', labelKey: 'fieldShowPaidName', type: 'checkbox' },
 ]

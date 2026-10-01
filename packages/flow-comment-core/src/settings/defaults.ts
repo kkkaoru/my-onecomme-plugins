@@ -53,6 +53,7 @@ interface FlowConfig {
   readonly shadowOffsetYPx: number
   readonly showAvatar: boolean
   readonly showBadges: boolean
+  readonly showModeratorBadge: boolean
   readonly showName: boolean
   readonly showPaidAvatar: boolean
   readonly showPaidName: boolean
@@ -91,6 +92,7 @@ const DEFAULT_CONFIG: FlowConfig = {
   shadowOffsetYPx: DEFAULT_SHADOW_OFFSET_PX,
   showAvatar: DEFAULT_SHOW_AVATAR,
   showBadges: DEFAULT_SHOW_BADGES,
+  showModeratorBadge: false,
   // 名前は「アイコンとは別に」既定では出さないため、専用の定数を持たせない。
   showName: false,
   showPaidAvatar: DEFAULT_SHOW_PAID_AUTHOR,

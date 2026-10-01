@@ -41,6 +41,7 @@ const MEMBER_GIFT_USER = 1
 const MEMBER_USER = 2
 const GIFT_USER = 3
 const NORMAL_USER = 4
+const MODERATOR_USER = 5
 
 const MEMBER_BADGE_URL = avatarFor('M', '#2ba640')
 const GIFT_IMAGE_URL = avatarFor('G', '#9c27b0')
@@ -95,6 +96,16 @@ const PREVIEW_SAMPLES: readonly PreviewSample[] = [
       name: userAt(NORMAL_USER).name,
     },
     'samplePlain',
+  ),
+  fixedSample(
+    {
+      avatarUrl: userAt(MODERATOR_USER).avatarUrl,
+      badges: [{ label: '🔧', url: '' }],
+      html: 'モデレータのコメントです',
+      id: 'sample-moderator',
+      name: userAt(MODERATOR_USER).name,
+    },
+    'sampleModerator',
   ),
   ...SUPER_CHAT_TIERS.map((tier, index) => superChatSample(tier, index)),
   fixedSample(

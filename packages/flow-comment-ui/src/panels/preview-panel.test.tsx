@@ -32,6 +32,22 @@ test('pushes a sample when its checkbox is turned back on', () => {
   expect(container.querySelectorAll('.fc-item').length).toBe(1)
 })
 
+test('previews a moderator without the wrench or broken badge image', () => {
+  expect.hasAssertions()
+  const container = mount(
+    <PreviewPanel t={translate} formatLabel={formatLabel} settings={settings()} />,
+  )
+  const sample = [...container.querySelectorAll('.preview-sample')].find(
+    (element) => element.textContent === 'sampleModerator',
+  )
+  const box = required(sample?.querySelector('.fc-sample'), 'moderator sample')
+  click(box)
+  click(box)
+  expect(container.querySelector('.fc-text')?.textContent).toBe('モデレータのコメントです')
+  expect(container.querySelector('.fc-badge')).toBeNull()
+  expect(container.querySelector('img[src=""]')).toBeNull()
+})
+
 test('flips the preview background from the theme radios', () => {
   expect.hasAssertions()
   const container = mount(

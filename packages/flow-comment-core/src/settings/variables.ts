@@ -30,6 +30,7 @@ export const FLOW_VARIABLES: readonly VariableBinding[] = bindings([
   ['--fc-shadow-y', 'shadowOffsetYPx'],
   ['--fc-show-avatar', 'showAvatar'],
   ['--fc-show-badges', 'showBadges'],
+  ['--fc-show-moderator-badge', 'showModeratorBadge'],
   ['--fc-show-name', 'showName'],
   ['--fc-show-paid-avatar', 'showPaidAvatar'],
   ['--fc-show-paid-name', 'showPaidName'],

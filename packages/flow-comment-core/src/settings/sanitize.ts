@@ -106,6 +106,7 @@ export const sanitizeConfig = (input: unknown): FlowConfig => {
     shadowOffsetYPx: number('shadowOffsetYPx', MIN_SHADOW_OFFSET_PX, MAX_SHADOW_OFFSET_PX),
     showAvatar: flag('showAvatar', DEFAULT_CONFIG.showAvatar),
     showBadges: flag('showBadges', DEFAULT_CONFIG.showBadges),
+    showModeratorBadge: flag('showModeratorBadge', DEFAULT_CONFIG.showModeratorBadge),
     showName: flag('showName', DEFAULT_CONFIG.showName),
     showPaidAvatar: flag('showPaidAvatar', DEFAULT_CONFIG.showPaidAvatar),
     showPaidName: flag('showPaidName', DEFAULT_CONFIG.showPaidName),

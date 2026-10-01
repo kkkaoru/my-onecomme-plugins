@@ -29,6 +29,7 @@ export const FIELD_LABEL_KEYS = [
   'fieldLaneHeightPx',
   'fieldShowAvatar',
   'fieldShowBadges',
+  'fieldShowModeratorBadge',
   'fieldShowName',
   'fieldNameColor',
 ] as const

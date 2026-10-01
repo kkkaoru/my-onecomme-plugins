@@ -47,9 +47,12 @@ export const CommentItem = ({
       {avatarUrl === undefined ? null : (
         <Avatar alt={comment.name} url={avatarUrl} visible={visibility.avatar} />
       )}
-      {visibility.badges
-        ? (comment.badges ?? []).map((badge) => <Badge badge={badge} key={badge.label} />)
-        : null}
+      {(comment.badges ?? [])
+        // OneComme identifies the YouTube moderator badge by its wrench label.
+        .filter((badge) => (badge.label === '🔧' ? config.showModeratorBadge : visibility.badges))
+        .map((badge) => (
+          <Badge badge={badge} key={badge.label} />
+        ))}
       <PaidLabel colors={colors} label={labelTextOf(comment, formatLabel)} />
       <AuthorName color={nameColor} name={comment.name} visible={visibility.name} />
       <CommentBody

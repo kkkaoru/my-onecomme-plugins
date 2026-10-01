@@ -37,6 +37,7 @@ test('falls back to the documented defaults', () => {
     shadowOffsetYPx: 1,
     showAvatar: false,
     showBadges: true,
+    showModeratorBadge: false,
     showName: false,
     showPaidAvatar: true,
     showPaidName: true,
@@ -69,6 +70,7 @@ test('parses every supported css variable', () => {
     '--fc-shadow-color': '#000',
     '--fc-shadow-x': '2',
     '--fc-shadow-y': '2',
+    '--fc-show-moderator-badge': 'true',
     '--fc-show-name': 'true',
     '--fc-show-shadow': 'true',
     '--fc-text-color': '#ffffff',
@@ -97,6 +99,7 @@ test('parses every supported css variable', () => {
     shadowOffsetYPx: 2,
     showAvatar: false,
     showBadges: true,
+    showModeratorBadge: true,
     showName: true,
     showPaidAvatar: true,
     showPaidName: true,
@@ -199,6 +202,24 @@ test('uses defaults when no variable and no settings are available', () => {
   expect.hasAssertions()
   const config = readFlowConfig(createVariableLookup(noVariable, null))
   expect([config.lanes, config.textColor]).toStrictEqual([5, '#ffffff'])
+})
+
+test('defaults the moderator wrench to off for old or invalid settings', () => {
+  expect.hasAssertions()
+  expect([
+    sanitizeConfig({ showBadges: true }).showModeratorBadge,
+    sanitizeConfig({ showModeratorBadge: null }).showModeratorBadge,
+    sanitizeConfig({ showModeratorBadge: '' }).showModeratorBadge,
+    sanitizeConfig({ showModeratorBadge: true }).showModeratorBadge,
+    sanitizeConfig({ showModeratorBadge: false }).showModeratorBadge,
+  ]).toStrictEqual([false, false, false, true, false])
+  const settings = sanitizeConfig({ showModeratorBadge: true })
+  expect(readFlowConfig(createVariableLookup(noVariable, settings)).showModeratorBadge).toBe(true)
+  expect(
+    readFlowConfig(
+      createVariableLookup(readFrom({ '--fc-show-moderator-badge': 'false' }), settings),
+    ).showModeratorBadge,
+  ).toBe(false)
 })
 
 test('accepts unknown input shapes', () => {
