@@ -47,6 +47,7 @@ http://localhost:11180/plugins/com.example.my-onecomme-plugins.flow-comment/
 コピー先:
 
 - `~/Library/Application Support/OneComme/plugins/flow-comment/`
+- `~/Library/Application Support/OneComme/plugins/plugin_flow-comment/`（配布 ZIP 版が存在する場合はこちらも更新。`state.json` は保持）
 - `~/Library/Application Support/OneComme/templates/custom/flow-comment/`
 
 確認例:

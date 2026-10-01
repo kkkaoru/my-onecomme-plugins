@@ -11,6 +11,7 @@ const SUPPORT = path.join(homedir(), 'Library/Application Support/OneComme')
 const PLUGIN_SRC = path.join(APP, 'dist/flow-comment-plugin')
 const TEMPLATE_SRC = path.join(APP, 'dist/flow-comment-template')
 const PLUGIN_DEST = path.join(SUPPORT, 'plugins/flow-comment')
+const RELEASE_PLUGIN_DEST = path.join(SUPPORT, 'plugins/plugin_flow-comment')
 const TEMPLATE_DEST = path.join(SUPPORT, 'templates/custom/flow-comment')
 
 if (!existsSync(PLUGIN_SRC) || !existsSync(TEMPLATE_SRC)) {
@@ -26,6 +27,11 @@ if (!existsSync(SUPPORT)) {
 mkdirSync(PLUGIN_DEST, { recursive: true })
 mkdirSync(TEMPLATE_DEST, { recursive: true })
 cpSync(PLUGIN_SRC, PLUGIN_DEST, { recursive: true })
+// Update an existing ZIP installation too; never overwrite its saved state.json.
+if (existsSync(RELEASE_PLUGIN_DEST)) {
+  cpSync(PLUGIN_SRC, RELEASE_PLUGIN_DEST, { recursive: true })
+  console.info(`[flow-comment] copied plugin -> ${RELEASE_PLUGIN_DEST}`)
+}
 cpSync(TEMPLATE_SRC, TEMPLATE_DEST, { recursive: true })
 console.info(`[flow-comment] copied plugin -> ${PLUGIN_DEST}`)
 console.info(`[flow-comment] copied template -> ${TEMPLATE_DEST}`)
