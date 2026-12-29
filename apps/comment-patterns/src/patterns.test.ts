@@ -150,6 +150,7 @@ test('includes sticker and gift display types', () => {
     'youtube-handle',
     'youtube-original-user',
     'youtube-speech-text',
+    'youtube-anonymous',
     'system-notice-deleted',
     'system-notice-timeout',
     'system-notice-held',

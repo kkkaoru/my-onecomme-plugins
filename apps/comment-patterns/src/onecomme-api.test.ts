@@ -287,7 +287,7 @@ test('reads plugin state with api availability', async () => {
     receivedCount: 3,
     serviceId: 'service-1',
     services: [{ id: 'service-1' }],
-    varietyCount: 76,
+    varietyCount: 77,
   })
   stubFetch(() => {
     throw new Error('down')
@@ -305,6 +305,6 @@ test('reads plugin state with api availability', async () => {
     receivedCount: 3,
     serviceId: 'service-1',
     services: [],
-    varietyCount: 76,
+    varietyCount: 77,
   })
 })

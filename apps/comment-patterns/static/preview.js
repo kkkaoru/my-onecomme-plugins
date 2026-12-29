@@ -36,14 +36,15 @@ const createBadge = (badge, extraClass = '') => {
 }
 
 const buildAvatar = (comment) => {
+  if (typeof comment.profileImage !== 'string' || comment.profileImage === '') {
+    return null
+  }
   const avatar = document.createElement('div')
   avatar.className = 'avatar'
-  if (typeof comment.profileImage === 'string' && comment.profileImage !== '') {
-    const image = document.createElement('img')
-    image.alt = ''
-    image.src = comment.profileImage
-    avatar.append(image)
-  }
+  const image = document.createElement('img')
+  image.alt = ''
+  image.src = comment.profileImage
+  avatar.append(image)
   return avatar
 }
 
@@ -111,7 +112,11 @@ export const renderPreview = (comment) => {
   const block = document.createElement('div')
   block.className = 'comment-block'
   block.append(buildName(comment), buildBody(comment))
-  root.append(buildAvatar(comment), block)
+  const avatar = buildAvatar(comment)
+  if (avatar !== null) {
+    root.append(avatar)
+  }
+  root.append(block)
   applyCommentStyle(root, comment)
   return root
 }

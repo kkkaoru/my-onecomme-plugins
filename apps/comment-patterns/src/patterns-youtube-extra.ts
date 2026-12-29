@@ -49,7 +49,12 @@ export const YOUTUBE_EXTRA_PATTERNS: readonly CommentPattern[] = [
     description: 'system: 削除通知',
     id: 'system-notice-deleted',
     label: '削除通知 (システム)',
-    patch: { comment: 'コメントはモデレーターにより削除されました' },
+    patch: {
+      comment: 'コメントはモデレーターにより削除されました',
+      displayName: '',
+      name: 'Remove',
+      profileImage: '',
+    },
     system: true,
   }),
   pattern({
@@ -57,7 +62,12 @@ export const YOUTUBE_EXTRA_PATTERNS: readonly CommentPattern[] = [
     description: 'system: タイムアウト通知',
     id: 'system-notice-timeout',
     label: 'タイムアウト通知 (システム)',
-    patch: { comment: 'コメントはモデレーターによりタイムアウトしました' },
+    patch: {
+      comment: 'コメントはモデレーターによりタイムアウトしました',
+      displayName: '',
+      name: 'Timeout',
+      profileImage: '',
+    },
     system: true,
   }),
   pattern({
@@ -65,7 +75,12 @@ export const YOUTUBE_EXTRA_PATTERNS: readonly CommentPattern[] = [
     description: 'system: 保留通知',
     id: 'system-notice-held',
     label: '保留通知 (システム)',
-    patch: { comment: 'コメントはモデレーターにより保留されました' },
+    patch: {
+      comment: 'コメントはモデレーターにより保留されました',
+      displayName: '',
+      name: 'Pending',
+      profileImage: '',
+    },
     system: true,
   }),
   pattern({
@@ -101,6 +116,19 @@ export const YOUTUBE_EXTRA_PATTERNS: readonly CommentPattern[] = [
     patch: {
       comment: 'よろしくお願いします！',
       speechText: 'よみあげよう',
+    },
+  }),
+  pattern({
+    category: 'attribute',
+    description: 'anonymity: 匿名ユーザー',
+    id: 'youtube-anonymous',
+    label: '匿名ユーザー',
+    patch: {
+      anonymity: true,
+      comment: 'こんにちは！',
+      displayName: 'User Anonymous',
+      meta: { anonymity: true },
+      name: 'User Anonymous',
     },
   }),
 ]
