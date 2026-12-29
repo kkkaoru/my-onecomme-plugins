@@ -1,0 +1,110 @@
+// Runs with bun.
+import { GIFT_IMAGE, pattern, superChatColors } from './pattern-builder'
+import type { CommentPattern } from './pattern-types'
+
+export const PLATFORM_GIFT_PATTERNS: readonly CommentPattern[] = [
+  pattern({
+    category: 'gift',
+    description: 'TwitCasting ギフト (item)',
+    id: 'twicas-gift',
+    label: 'TwitCasting ギフト',
+    patch: {
+      colors: superChatColors('rgb(224, 148, 67)'),
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" /> 500 (+5000)`,
+      hasGift: true,
+      item: {
+        detailImage: '',
+        effectCommand: 'flowitem("gift", 3000, 1, 5, 5)',
+        image: GIFT_IMAGE,
+        name: 'ギフト',
+        showsSenderInfo: true,
+      },
+      price: 500,
+      screenName: 'astie_dog',
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'ニコニコ ギフト (pt)',
+    id: 'niconama-gift',
+    label: 'ニコニコ ギフト',
+    patch: {
+      anonymity: false,
+      colors: superChatColors('rgb(0, 153, 255)'),
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" /> (500pt)`,
+      hasGift: true,
+      no: 0,
+      origin: {},
+      premium: false,
+      price: 500,
+      tier: 3,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'SHOWROOM ギフト',
+    id: 'showroom-gift',
+    label: 'SHOWROOM ギフト',
+    patch: {
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" />`,
+      g: 500,
+      gt: 1,
+      hasGift: true,
+      n: 1,
+      price: 500,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Mirrativ ギフト',
+    id: 'mirrativ-gift',
+    label: 'Mirrativ ギフト',
+    patch: {
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" /> (500) x 1`,
+      hasGift: true,
+      price: 500,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'MIXCHANNEL ギフト',
+    id: 'mixch-gift',
+    label: 'MIXCHANNEL ギフト',
+    patch: {
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" /> 50`,
+      hasGift: true,
+      kind: 0,
+      origin: {},
+      price: 500,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'TikTok ギフト (repeatCount)',
+    id: 'tiktok-gift',
+    label: 'TikTok ギフト',
+    patch: {
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="ギフト" /> ギフト x 3`,
+      gift: { diamondCount: 100, image: GIFT_IMAGE, name: 'ギフト', repeatCount: 3 },
+      giftCount: 3,
+      hasGift: true,
+      paidText: '300 コイン',
+      price: 300,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'TikTok 無料ギフト (share)',
+    id: 'tiktok-free-gift',
+    label: 'TikTok 無料ギフト',
+    patch: {
+      comment: `<img class="gift-image" src="${GIFT_IMAGE}" alt="シェア" /> シェア`,
+      gift: { diamondCount: 0, image: GIFT_IMAGE, name: 'シェア', repeatCount: 1 },
+      giftCount: 1,
+      hasGift: true,
+      isFreeGift: true,
+      paidText: '無料ギフト',
+      price: 0,
+    },
+  }),
+]

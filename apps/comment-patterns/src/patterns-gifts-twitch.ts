@@ -1,0 +1,141 @@
+// Runs with bun.
+import { pattern, superChatColors, svgImage } from './pattern-builder'
+import type { CommentPattern } from './pattern-types'
+
+const TWITCH_GREEN = superChatColors('rgb(15, 157, 88)')
+const TWITCH_BADGES = [{ label: 'Prime Neko', url: svgImage('P', '#9146ff') }]
+const CHANNEL_REWARD: Readonly<Record<string, unknown>> = {
+  background_color: '',
+  cost: 10,
+  default_image: {
+    url_1x: svgImage('C', '#9146ff'),
+    url_2x: '',
+    url_4x: '',
+  },
+  id: '0000',
+  is_enabled: true,
+  is_in_stock: true,
+  is_paused: false,
+  is_sub_only: false,
+  is_user_input_required: false,
+  prompt: 'message',
+  title: 'Test',
+  user_input: 'test',
+}
+
+export const TWITCH_GIFT_PATTERNS: readonly CommentPattern[] = [
+  pattern({
+    category: 'gift',
+    description: 'Twitch サブスク (sub)',
+    id: 'twitch-sub',
+    label: 'Twitch サブスク',
+    patch: {
+      badges: TWITCH_BADGES,
+      colors: TWITCH_GREEN,
+      comment: '応援してるよ！',
+      hasGift: true,
+      paidText: 'サブスク',
+      subType: 'sub',
+      subscriber: '1',
+      tier: 1,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch 再サブスク (resub)',
+    id: 'twitch-resub',
+    label: 'Twitch 再サブスク',
+    patch: {
+      badges: TWITCH_BADGES,
+      colors: TWITCH_GREEN,
+      comment: 'また来ます！',
+      hasGift: true,
+      paidText: '再サブスク',
+      subType: 'resub',
+      subscriber: '1',
+      tier: 1,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch コミュニティギフト (submysterygift)',
+    id: 'twitch-subgift',
+    label: 'Twitch コミュニティギフト',
+    patch: {
+      badges: TWITCH_BADGES,
+      colors: TWITCH_GREEN,
+      comment: 'みんなで楽しもう！',
+      giftCount: 2,
+      giftReceivers: [
+        { label: '受取人 1', url: '' },
+        { label: '受取人 2', url: '' },
+      ],
+      hasGift: true,
+      paidText: 'サブギフト x2',
+      price: 2,
+      subType: 'submysterygift',
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch 単発サブギフト (subgift)',
+    id: 'twitch-subgift-standalone',
+    label: 'Twitch 単発サブギフト',
+    patch: {
+      badges: TWITCH_BADGES,
+      colors: TWITCH_GREEN,
+      comment: 'よろしくね！',
+      giftCount: 1,
+      giftReceivers: [{ label: '受取人', url: '' }],
+      hasGift: true,
+      paidText: 'サブギフト',
+      subType: 'subgift',
+      tier: 1,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch Bits / Cheer',
+    id: 'twitch-bits',
+    label: 'Twitch Bits',
+    patch: {
+      badges: TWITCH_BADGES,
+      bits: '100',
+      colors: TWITCH_GREEN,
+      comment: `Cheer100 <img class="gift-image" src="${svgImage('B', '#9146ff')}" alt="100" />`,
+      hasGift: true,
+      paidText: '100 Bits',
+      price: 100,
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch チャンネルポイント報酬',
+    id: 'twitch-channel-point',
+    label: 'Twitch チャンネルポイント',
+    patch: {
+      badges: TWITCH_BADGES,
+      comment: 'いつも応援してるよ！',
+      hasGift: true,
+      paidText: '10 CP',
+      price: 10,
+      reward: CHANNEL_REWARD,
+      screenName: 'astie_dog',
+    },
+  }),
+  pattern({
+    category: 'gift',
+    description: 'Twitch パワーアップビッツ',
+    id: 'twitch-powerup-bits',
+    label: 'Twitch パワーアップビッツ',
+    patch: {
+      badges: TWITCH_BADGES,
+      comment: '最高の配信！',
+      hasGift: true,
+      paidText: 'BITS 100',
+      price: 100,
+      reward: { pricing_type: 'BITS', reward_type: 'SEND_ANIMATED_MESSAGE' },
+      screenName: 'astie_dog',
+    },
+  }),
+]

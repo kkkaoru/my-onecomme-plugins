@@ -36,6 +36,10 @@
         "vitest": "5.0.1",
       },
     },
+    "apps/comment-patterns": {
+      "name": "@my-onecomme-plugins/comment-patterns",
+      "version": "0.1.0",
+    },
     "apps/example-plugin": {
       "name": "@my-onecomme-plugins/example-plugin",
       "version": "0.0.0",
@@ -267,6 +271,8 @@
     "@markuplint/vue-parser": ["@markuplint/vue-parser@5.0.0", "", { "dependencies": { "@markuplint/html-parser": "5.0.0", "@markuplint/ml-ast": "5.0.0", "@markuplint/parser-utils": "5.0.0", "vue-eslint-parser": "10.4.0" } }, "sha512-L7B+tRuA1xVmuWYsRb0cdwkqy1vlH7U5wlZLL4IIVKR2IupJ5Ci/DiIGKaTBBoU6ulGjKopUo2/KBtmdZ/CTFQ=="],
 
     "@mdn/browser-compat-data": ["@mdn/browser-compat-data@7.3.17", "", {}, "sha512-ZtcyRH/psFX4njAEvY898TH/VYknOaeEe2KJdldak4eDsj4MufSY2sXtBJ2IKjZ3jAvLUBRVf8+bv8q2xDHVDg=="],
+
+    "@my-onecomme-plugins/comment-patterns": ["@my-onecomme-plugins/comment-patterns@workspace:apps/comment-patterns"],
 
     "@my-onecomme-plugins/example-plugin": ["@my-onecomme-plugins/example-plugin@workspace:apps/example-plugin"],
 

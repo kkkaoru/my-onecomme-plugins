@@ -1,0 +1,333 @@
+/* 既定テーマ (basic) の CSS を読み込んだ上で、ギャラリー画面用に上書きする。 */
+html,
+body {
+  overflow: auto;
+  height: auto;
+  min-height: 100%;
+  font-size: 14px;
+  background: #f5f6f8;
+  color: #1f2933;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 16px 24px 48px;
+  box-sizing: border-box;
+}
+
+.cp-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cp-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.cp-header p {
+  margin: 0;
+  color: #52606d;
+}
+
+.cp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cp-toolbar select,
+.cp-toolbar input,
+.cp-toolbar button,
+.cp-debug button,
+.cp-debug textarea,
+.cp-llm-panel button {
+  font: inherit;
+}
+
+.cp-rate {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cp-toolbar button,
+.cp-debug button,
+.cp-llm-panel button {
+  padding: 6px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cp-toolbar button:hover,
+.cp-debug button:hover,
+.cp-llm-panel button:hover {
+  background: #eef2f6;
+}
+
+.cp-debug button:disabled,
+.cp-llm-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cp-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cp-link {
+  padding: 6px 12px;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2933;
+  text-decoration: none;
+}
+
+.cp-link:hover {
+  background: #eef2f6;
+}
+
+.cp-status {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #d9e2ec;
+  font-size: 12px;
+}
+
+.cp-status.cp-ok {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.cp-status.cp-error {
+  background: #fed7d7;
+  color: #822727;
+}
+
+.cp-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #feb2b2;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: #822727;
+  white-space: pre-wrap;
+}
+
+.cp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.cp-patterns {
+  display: grid;
+  gap: 14px;
+}
+
+.cp-card {
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.cp-card-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.cp-card-category {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e4e7eb;
+  font-size: 11px;
+}
+
+.cp-card-description {
+  margin: 0;
+  color: #52606d;
+  font-size: 12px;
+}
+
+.cp-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.cp-card-actions button {
+  padding: 4px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cp-card-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cp-preview {
+  padding: 10px 14px;
+  background: #ffffff;
+  font-size: var(--lcv-font-size);
+  color: #000;
+}
+
+.cp-json {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid #e4e7eb;
+  background: #0f172a;
+  color: #d9e2ec;
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow: auto;
+  max-height: 260px;
+}
+
+.cp-side {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.cp-llm-panel,
+.cp-debug {
+  padding: 14px;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cp-llm-panel h2,
+.cp-debug h2,
+.cp-debug h3 {
+  margin: 0 0 8px;
+}
+
+.cp-llm-panel .cp-toggle {
+  margin-bottom: 8px;
+}
+
+.cp-debug h3 {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.cp-debug textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.cp-llm-status {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.cp-llm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cp-endpoint {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 10px;
+  padding: 4px 6px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.cp-debug-state {
+  font:
+    12px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+}
+
+.cp-log {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  max-height: 360px;
+  overflow: auto;
+  font:
+    11px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.cp-log p {
+  margin: 0 0 4px;
+  word-break: break-word;
+}
+
+.cp-log .cp-log-error {
+  color: #c53030;
+}
+
+@media (max-width: 900px) {
+  .cp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-side {
+    position: static;
+  }
+}

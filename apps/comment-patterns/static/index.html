@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>コメントパターン集</title>
+    <link rel="stylesheet" href="/templates/preset/__origin/css/common.css" />
+    <link rel="stylesheet" href="/templates/preset/__origin/css/theme/basic.css" />
+    <link rel="stylesheet" href="/templates/preset/__origin/css/direction/bottom-to-top.css" />
+    <link rel="stylesheet" href="/templates/preset/__origin/css/animation/slide-up.css" />
+    <link rel="stylesheet" href="/templates/preset/__origin/css/animation/move.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="cp-header">
+      <div>
+        <h1>コメントパターン集</h1>
+        <p>わんコメのコメントオプション全パターンを既定テーマで確認するデバッグツール</p>
+      </div>
+      <div class="cp-toolbar">
+        <span id="status" class="cp-status">接続中…</span>
+        <label for="platform">プラットフォーム</label>
+        <select id="platform"></select>
+        <label for="service">送信先の枠</label>
+        <select id="service"></select>
+        <label class="cp-toggle" for="auto-mode">
+          <input id="auto-mode" type="checkbox" />
+          自動モード
+        </label>
+        <label for="rate">毎秒</label>
+        <input id="rate" class="cp-rate" type="number" min="1" max="20" step="1" value="3" />
+        <span>件</span>
+        <button id="send-all" type="button">全部送信</button>
+        <button id="toggle-debug" type="button">デバッグ</button>
+        <a class="cp-link" href="/templates/preset/basic/index.html" target="_blank" rel="noopener">
+          既定テーマ (basic) を開く
+        </a>
+      </div>
+    </header>
+    <p id="error" class="cp-error" hidden></p>
+    <main class="cp-layout">
+      <section id="patterns" class="cp-patterns" aria-label="コメントパターン"></section>
+      <div class="cp-side">
+        <aside class="cp-llm-panel" aria-label="LLM テキスト設定">
+          <h2>LLM テキスト (任意)</h2>
+          <div id="llm-model-status" class="cp-llm-status">モデル: 確認中…</div>
+          <div class="cp-llm-actions">
+            <button id="llm-download" type="button">モデルをダウンロード</button>
+            <button id="llm-server-start" type="button">サーバーを起動</button>
+            <button id="llm-server-stop" type="button">サーバーを停止</button>
+          </div>
+          <label class="cp-toggle" for="llm-mode">
+            <input id="llm-mode" type="checkbox" />
+            LLM を使う
+          </label>
+          <label for="llm-endpoint">エンドポイント</label>
+          <input id="llm-endpoint" class="cp-endpoint" type="text" value="http://127.0.0.1:11435" />
+        </aside>
+        <aside id="debug" class="cp-debug" hidden>
+          <h2>デバッグ</h2>
+          <div id="debug-state" class="cp-debug-state"></div>
+          <h3>カスタムコメント JSON</h3>
+          <textarea id="custom-json" rows="6" spellcheck="false"></textarea>
+          <button id="send-custom" type="button">カスタムを送信</button>
+          <h3>ログ</h3>
+          <button id="clear-log" type="button">ログをクリア</button>
+          <div id="log" class="cp-log" role="log" aria-live="polite"></div>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

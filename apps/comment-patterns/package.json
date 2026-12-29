@@ -1,0 +1,12 @@
+{
+  "name": "@my-onecomme-plugins/comment-patterns",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "bun build src/plugin.ts --outdir dist/comment-patterns --target node --format cjs --footer 'module.exports = module.exports.default' && cp -R static/. dist/comment-patterns/ && node scripts/copy-to-onecomme.mjs",
+    "tsc": "tsc -p tsconfig.json",
+    "verify": "node scripts/verify-template.mjs",
+    "model:setup": "node scripts/setup-model.mjs",
+    "model:serve": "node scripts/start-model.mjs"
+  }
+}
