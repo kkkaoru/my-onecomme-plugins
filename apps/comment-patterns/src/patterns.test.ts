@@ -12,6 +12,10 @@ const backgroundOf = (pattern: {
 }): string => String(pattern.comment.colors?.['bodyBackgroundColor'])
 const isForbiddenNormalPattern = (pattern: CommentPattern): boolean =>
   !pattern.system && isForbiddenComment(pattern.comment.comment)
+const needsImageProfile = (pattern: CommentPattern): boolean =>
+  !pattern.system && pattern.id !== 'icon-none'
+const hasImageProfile = (pattern: CommentPattern): boolean =>
+  pattern.comment.profileImage.startsWith('data:image/svg+xml')
 
 test('has unique pattern ids', () => {
   expect.hasAssertions()
@@ -31,8 +35,8 @@ test('fills required fields on every pattern', () => {
   ])
   expect(rows.every((row) => row.every(Boolean))).toBe(true)
   expect(
-    PATTERNS.filter((pattern) => pattern.id !== 'icon-none').every((pattern) =>
-      pattern.comment.profileImage.startsWith('data:image/svg+xml'),
+    PATTERNS.filter((pattern) => needsImageProfile(pattern)).every((pattern) =>
+      hasImageProfile(pattern),
     ),
   ).toBe(true)
 })

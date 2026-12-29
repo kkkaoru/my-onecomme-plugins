@@ -9,9 +9,24 @@ export const svgImage = (text: string, color: string): string =>
     `<rect width="64" height="64" rx="32" fill="${color}"/><text x="32" y="44" font-size="34" font-family="sans-serif" fill="#fff" text-anchor="middle">${text}</text>`,
   )
 
-const gradientAvatar = (text: string, from: string, to: string): string =>
+const catAvatar = (background: string): string =>
   svgData(
-    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="64" height="64" rx="32" fill="url(#g)"/><text x="32" y="44" font-size="32" font-family="sans-serif" fill="#fff" text-anchor="middle">${text}</text>`,
+    `<rect width="64" height="64" rx="32" fill="${background}"/><polygon points="14,26 20,10 30,20" fill="#fff"/><polygon points="50,26 44,10 34,20" fill="#fff"/><circle cx="32" cy="34" r="18" fill="#fff"/><circle cx="25" cy="31" r="3" fill="#3e2723"/><circle cx="39" cy="31" r="3" fill="#3e2723"/><path d="M28 39 Q32 43 36 39" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M10 34 H20 M10 40 H20 M44 34 H54 M44 40 H54" stroke="#3e2723" stroke-width="2" stroke-linecap="round"/>`,
+  )
+
+const flowerAvatar = (background: string): string =>
+  svgData(
+    `<rect width="64" height="64" rx="32" fill="${background}"/><circle cx="32" cy="18" r="10" fill="#ffd54f"/><circle cx="46" cy="28" r="10" fill="#ffd54f"/><circle cx="41" cy="44" r="10" fill="#ffd54f"/><circle cx="23" cy="44" r="10" fill="#ffd54f"/><circle cx="18" cy="28" r="10" fill="#ffd54f"/><circle cx="32" cy="32" r="8" fill="#fff"/>`,
+  )
+
+const starAvatar = (background: string): string =>
+  svgData(
+    `<rect width="64" height="64" rx="32" fill="${background}"/><polygon points="32,10 37,24 52,25 40,35 44,50 32,42 20,50 24,35 12,25 27,24" fill="#ffd54f"/><circle cx="14" cy="16" r="3" fill="#fff"/><circle cx="50" cy="14" r="2" fill="#fff"/><circle cx="52" cy="48" r="3" fill="#fff"/>`,
+  )
+
+const waveAvatar = (background: string): string =>
+  svgData(
+    `<rect width="64" height="64" rx="32" fill="${background}"/><path d="M0 40 Q16 26 32 40 T64 40 V64 H0 Z" fill="#4fc3f7"/><path d="M0 50 Q16 38 32 50 T64 50 V64 H0 Z" fill="#0288d1"/><circle cx="46" cy="18" r="8" fill="#fff59d"/>`,
   )
 
 const faceAvatar = (background: string): string =>
@@ -24,18 +39,13 @@ const photoAvatar = (): string =>
     '<rect width="64" height="64" rx="32" fill="#90caf9"/><circle cx="46" cy="18" r="8" fill="#fff59d"/><path d="M0 52 L22 28 L38 46 L48 36 L64 52 L64 64 L0 64 Z" fill="#2e7d32"/><path d="M0 58 L16 44 L30 58 L44 46 L64 58 L64 64 L0 64 Z" fill="#1b5e20"/>',
   )
 
-const ringAvatar = (text: string, background: string, ring: string): string =>
-  svgData(
-    `<rect width="64" height="64" rx="32" fill="${ring}"/><circle cx="32" cy="32" r="27" fill="${background}"/><text x="32" y="43" font-size="30" font-family="sans-serif" fill="#fff" text-anchor="middle">${text}</text>`,
-  )
-
 export const AVATAR_VARIANTS: readonly string[] = [
-  svgImage('み', '#e91e63'),
-  gradientAvatar('G', '#3f51b5', '#9c27b0'),
-  svgImage('😺', '#ff9800'),
-  faceAvatar('#009688'),
+  faceAvatar('#e91e63'),
   photoAvatar(),
-  ringAvatar('R', '#0d47a1', '#80d8ff'),
+  catAvatar('#ff9800'),
+  flowerAvatar('#9c27b0'),
+  starAvatar('#3f51b5'),
+  waveAvatar('#0d47a1'),
 ]
 
 const badgeBackground = (color: string): string =>
@@ -132,3 +142,24 @@ export const LISTENER_NAMES: readonly string[] = [
   'Noa',
   'Leo',
 ]
+
+const HASH_MULTIPLIER = 31
+const HASH_MODULO = 100_000
+const MISSING_INDEX = -1
+
+const nameHash = (name: string): number => {
+  const hash = { value: 0 }
+  for (const char of name) {
+    hash.value = (hash.value * HASH_MULTIPLIER + Number(char.codePointAt(0))) % HASH_MODULO
+  }
+  return hash.value
+}
+
+export const avatarForName = (name: string): string => {
+  const index = LISTENER_NAMES.indexOf(name)
+  const variant =
+    index === MISSING_INDEX
+      ? nameHash(name) % AVATAR_VARIANTS.length
+      : index % AVATAR_VARIANTS.length
+  return String(AVATAR_VARIANTS[variant])
+}

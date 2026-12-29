@@ -45,7 +45,10 @@ const inspectModeration = (page) =>
 const inspectIcons = (page) =>
   page.evaluate(() => {
     const comments = [...document.querySelectorAll('.comment')]
-    const iconNone = comments.find((comment) => comment.querySelector('.avatar img') === null)
+    const iconNone = comments.find(
+      (comment) =>
+        comment.textContent.includes('なるほど！') && comment.querySelector('.avatar img') === null,
+    )
     const avatarSources = new Set(
       [...document.querySelectorAll('.comment .avatar img')].map((image) => image.src),
     )
@@ -59,7 +62,9 @@ const inspectIcons = (page) =>
     return {
       badgeImageCount: badgeImages.length >= 12,
       badgeVariants: new Set(badgeImages.map((image) => image.src)).size >= 8,
-      iconNoneDefault: iconNone?.querySelector('.avatar img') !== null,
+      iconNoneDefault:
+        iconNone?.querySelector('.avatar') !== null &&
+        iconNone?.querySelector('.avatar img') === null,
       jewelVariants: jewelSources.size >= 5,
       iconVariants: avatarSources.size >= 6,
       membershipGift:

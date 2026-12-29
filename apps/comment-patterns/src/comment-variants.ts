@@ -1,6 +1,6 @@
 // Runs with bun.
 import { isForbiddenComment } from './comment-policy'
-import { AVATAR_VARIANTS, LISTENER_NAMES } from './pattern-assets'
+import { avatarForName, LISTENER_NAMES } from './pattern-assets'
 import type { PatternComment } from './pattern-types'
 
 export interface VariantState {
@@ -49,14 +49,6 @@ const pickName = (baseName: string, index: number): string => {
   return candidate
 }
 
-const pickIcon = (baseIcon: string, index: number): string => {
-  const candidate = String(AVATAR_VARIANTS[index % AVATAR_VARIANTS.length])
-  if (candidate === baseIcon) {
-    return String(AVATAR_VARIANTS[(index + 1) % AVATAR_VARIANTS.length])
-  }
-  return candidate
-}
-
 const pickText = (baseText: string, state: VariantState): string => {
   const generated = textProvider.provider?.()
   if (
@@ -94,7 +86,7 @@ export const nextVariant = (base: PatternComment, state: VariantState): PatternC
   }
   state.variant += 1
   const name = pickName(base.name, state.variant)
-  const profileImage = pickIcon(base.profileImage, state.variant)
+  const profileImage = avatarForName(name)
   const textComment = withTextVariant(base, state)
   const candidate = { ...textComment, displayName: name, name, profileImage }
   state.last = signatureOf(candidate)
