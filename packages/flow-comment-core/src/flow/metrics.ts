@@ -38,10 +38,10 @@ interface Sampler {
 const txOf = (transform: string): number => {
   const translate = /translate(?:3d)?\((?<tx>-?[\d.]+)/u.exec(transform)
   if (translate !== null) {
-    return Number.parseFloat(translate.groups?.['tx'] ?? '0')
+    return Number.parseFloat(String(translate[1]))
   }
   const matrix = transform.split(',')
-  return matrix.length < MATRIX_MIN_PARTS ? 0 : Number.parseFloat(matrix[MATRIX_TX_INDEX] ?? '0')
+  return matrix.length < MATRIX_MIN_PARTS ? 0 : Number.parseFloat(String(matrix[MATRIX_TX_INDEX]))
 }
 
 export const countSubpixel = (hosts: readonly HTMLElement[]): number =>

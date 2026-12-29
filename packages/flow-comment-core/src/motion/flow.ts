@@ -34,7 +34,7 @@ const lanesOf = (laneCount: number): readonly number[] =>
   Array.from({ length: floorLanes(laneCount) }, (_, index) => index)
 
 const pickAmong = (lanes: readonly number[], random: () => number): number =>
-  lanes[Math.floor(random() * lanes.length)] ?? 0
+  Number(lanes[Math.floor(random() * lanes.length)])
 
 export const createLaneAllocator = (laneCount: number, random: () => number): LaneAllocator => {
   const lanes = lanesOf(laneCount)
