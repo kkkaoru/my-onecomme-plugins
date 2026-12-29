@@ -46,7 +46,7 @@
     },
     "apps/flow-comment": {
       "name": "@my-onecomme-plugins/flow-comment",
-      "version": "0.0.0",
+      "version": "1.0.9",
       "dependencies": {
         "@my-onecomme-plugins/flow-comment-core": "workspace:*",
         "@my-onecomme-plugins/flow-comment-ui": "workspace:*",
