@@ -119,6 +119,16 @@ test('refuses a preset without a name', async () => {
   expect.hasAssertions()
   const tool = toolNamed(wiring(), 'save_flow_comment_preset')
   expect(await tool.execute({ name: '   ' })).toBe('name is required')
+  expect(await tool.execute({ name: 123 })).toBe('name is required')
+})
+
+test('ignores a non-object settings patch', async () => {
+  expect.hasAssertions()
+  stubFetch(200, { response: { lanes: 2 } })
+  const apply = vi.fn<(next: FlowConfig, message: string) => void>()
+  const tool = toolNamed(wiring({ apply }), 'update_flow_comment_settings')
+  const result = String(await tool.execute({ settings: 'bad' }))
+  expect(JSON.parse(result).lanes).toBe(2)
 })
 
 test('reports a preset that could not be stored', async () => {

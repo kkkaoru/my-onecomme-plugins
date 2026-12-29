@@ -74,6 +74,15 @@ test('frees the shadow rows once the shadow is on', () => {
   expect(container.querySelectorAll('[data-group="shadow"][data-disabled]').length).toBe(0)
 })
 
+test('prevents the browser from submitting the form', () => {
+  expect.hasAssertions()
+  const { container } = form()
+  const formElement = required(container.querySelector('form'), 'form')
+  const event = new Event('submit', { bubbles: true, cancelable: true })
+  formElement.dispatchEvent(event)
+  expect(event.defaultPrevented).toBe(true)
+})
+
 test('asks for a reset when the reset button is pressed', () => {
   expect.hasAssertions()
   const { container, onReset } = form()

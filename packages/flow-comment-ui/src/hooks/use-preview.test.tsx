@@ -30,6 +30,15 @@ const Probe = ({ config }: { readonly config: FlowConfig }): ReactElement => {
     <div>
       <div className="host" ref={host} />
       <button
+        className="detach"
+        onClick={() => {
+          host(null)
+        }}
+        type="button"
+      >
+        detach
+      </button>
+      <button
         onClick={() => {
           push(required(first, 'sample'))
         }}
@@ -42,7 +51,7 @@ const Probe = ({ config }: { readonly config: FlowConfig }): ReactElement => {
 }
 
 const pushOnce = (container: HTMLElement): void => {
-  const button = required(container.querySelector('button'), 'button')
+  const button = required(container.querySelector('button:not(.detach)'), 'button')
   click(button)
 }
 
@@ -106,5 +115,12 @@ test('pushes nothing when no sample is enabled', () => {
   }
   const container = mount(<Empty />)
   vi.advanceTimersByTime(900 * 3)
+  expect(container.querySelectorAll('.fc-item').length).toBe(0)
+})
+
+test('handles a null host without creating a flow', () => {
+  expect.hasAssertions()
+  const container = mount(<Probe config={settings()} />)
+  click(required(container.querySelector('.detach'), 'detach'))
   expect(container.querySelectorAll('.fc-item').length).toBe(0)
 })

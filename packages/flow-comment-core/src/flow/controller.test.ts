@@ -222,3 +222,22 @@ test('ignores pushes after destroy', () => {
   flow.push({ html: 'a', id: '1', name: 'n' })
   expect(root.querySelectorAll('.fc-item').length).toBe(0)
 })
+
+test('stops the animation loop after destroy', () => {
+  expect.hasAssertions()
+  const root = createRootElement()
+  const flow = createTestFlow(root, config())
+  flow.destroy()
+  pump(0)
+  expect(root.querySelectorAll('.fc-item').length).toBe(0)
+})
+
+test('ticks the metrics overlay on animation frames', () => {
+  expect.hasAssertions()
+  const root = createRootElement()
+  const flow = createFlow(root, config(), { formatLabel, metrics: true })
+  flow.push({ html: 'a', id: '1', name: 'n' })
+  pump(16)
+  pump(32)
+  expect(root.querySelector('.fc-metrics')?.textContent).toContain('1f=')
+})

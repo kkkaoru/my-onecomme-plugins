@@ -53,6 +53,28 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+test('uses the painted width when the layout reports one', () => {
+  expect.hasAssertions()
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+    bottom: 10,
+    height: 10,
+    left: 0,
+    right: 240,
+    toJSON: () => ({}),
+    top: 0,
+    width: 240,
+    x: 0,
+    y: 0,
+  })
+  const root = createRootElement()
+  const flow = createFlow(root, sanitizeConfig({ durationMs: DURATION, lanes: 3 }), {
+    formatLabel,
+    metrics: false,
+  })
+  flow.push({ html: 'a', id: '1', name: 'n' })
+  expect(root.querySelector<HTMLElement>('.fc-run')?.style.transform).toBe('translate(1000px, 0)')
+})
+
 test('snaps to the wall-clock pixel after a hitch', () => {
   expect.hasAssertions()
   const root = createRootElement()

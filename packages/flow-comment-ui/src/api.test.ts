@@ -122,3 +122,15 @@ test('returns null when the plugin answers with something that is not an object'
   stubFetch(200, [1, 2, 3])
   expect(await api().fetchSettings()).toBeNull()
 })
+
+test('returns null when the envelope response is missing', async () => {
+  expect.hasAssertions()
+  stubFetch(200, { response: null })
+  expect(await api().fetchSettings()).toBeNull()
+})
+
+test('returns null when the plugin answers with a primitive', async () => {
+  expect.hasAssertions()
+  stubFetch(200, 123)
+  expect(await api().fetchSettings()).toBeNull()
+})

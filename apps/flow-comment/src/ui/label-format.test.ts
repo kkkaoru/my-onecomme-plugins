@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest'
 
 import { createTranslator } from '../i18n'
-import { createLabelFormatter } from './label-format'
+import { createAppLabelFormatter, createLabelFormatter } from './label-format'
 
 const ja = createLabelFormatter(createTranslator('ja').t)
 const en = createLabelFormatter(createTranslator('en').t)
@@ -35,6 +35,11 @@ test('localises the received gift label', () => {
   expect.hasAssertions()
   expect(ja({ kind: 'giftReceived' })).toBe('ギフト受付')
   expect(en({ kind: 'giftReceived' })).toBe('Gift received')
+})
+
+test('builds the app formatter from the current locale', () => {
+  expect.hasAssertions()
+  expect(createAppLabelFormatter()({ kind: 'paid', text: '¥100' })).toBe('¥100')
 })
 
 // 金額や会員名はサービス側で翻訳済みだが、空で届くこともある。
