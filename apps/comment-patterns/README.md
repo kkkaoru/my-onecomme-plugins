@@ -7,6 +7,8 @@
 わんコメを起動すると、プラグイン UI がローカルで配信される。
 
 - UI: `http://localhost:11180/plugins/com.example.my-onecomme-plugins.comment-patterns/`
+- ボタンなし全パターン表示: `http://localhost:11180/plugins/com.example.my-onecomme-plugins.comment-patterns/patterns.html`
+- プラットフォーム別 (ボタンなし): `patterns-youtube.html`, `patterns-twitch.html`, `patterns-twicas.html`, `patterns-niconama.html`, `patterns-showroom.html`, `patterns-mirrativ.html`, `patterns-mixch.html`, `patterns-bilibili.html`, `patterns-tiktok.html`
 - REST API: `http://localhost:11180/api/plugins/com.example.my-onecomme-plugins.comment-patterns`
 
 ## OBS に追加するテーマ

@@ -72,6 +72,20 @@ export const renderPatterns = (container, patterns, onSend) => {
   container.replaceChildren(...patterns.map((pattern) => createPatternCard(pattern, onSend)))
 }
 
+const createPreviewCard = (pattern) => {
+  const card = document.createElement('article')
+  card.className = 'cp-card cp-card--preview'
+  const preview = document.createElement('div')
+  preview.className = 'cp-preview'
+  preview.append(renderPreview(pattern.comment))
+  card.append(preview)
+  return card
+}
+
+export const renderPatternPreviews = (container, patterns) => {
+  container.replaceChildren(...patterns.map((pattern) => createPreviewCard(pattern)))
+}
+
 export const renderServiceSelect = (select, services, serviceId) => {
   const options = services.length === 0 ? [{ id: serviceId, name: '（枠なし）' }] : services
   select.replaceChildren(

@@ -139,6 +139,10 @@ body {
   align-items: start;
 }
 
+.cp-layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .cp-patterns {
   display: grid;
   gap: 14px;
@@ -149,6 +153,22 @@ body {
   border-radius: 10px;
   background: #fff;
   overflow: hidden;
+}
+
+.cp-card--preview {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cp-card--preview .cp-preview {
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+}
+
+.cp-card--preview .comment {
+  border: 0;
 }
 
 .cp-card-head {
