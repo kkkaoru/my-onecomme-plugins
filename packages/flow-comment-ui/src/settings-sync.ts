@@ -11,7 +11,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 const noop = (): boolean => false
 
 export const publishSettings = (settings: FlowConfig): void => {
-  if (typeof BroadcastChannel === 'undefined') {
+  if (typeof BroadcastChannel !== 'function') {
     return
   }
   const channel = new BroadcastChannel(SETTINGS_CHANNEL)
@@ -22,7 +22,7 @@ export const publishSettings = (settings: FlowConfig): void => {
 }
 
 export const subscribeSettings = (onSettings: (settings: FlowConfig) => void): (() => void) => {
-  if (typeof BroadcastChannel === 'undefined') {
+  if (typeof BroadcastChannel !== 'function') {
     return noop
   }
   const channel = new BroadcastChannel(SETTINGS_CHANNEL)
